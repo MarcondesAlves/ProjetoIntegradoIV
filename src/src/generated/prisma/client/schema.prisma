@@ -1,0 +1,24 @@
+// Este é o seu arquivo de schema do Prisma.
+
+generator client {
+  provider = "prisma-client-js"
+  // A pasta de saída do cliente gerado precisa ser ajustada para o seu projeto
+  output   = "../src/generated/prisma/client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// --- SEUS MODELOS DE BANCO DE DADOS ---
+
+model Paciente {
+  id       String @id @default(uuid())
+  nome     String
+  cpf      String @unique
+  idade    Int
+  email    String @unique
+  telefone String
+  endereco String
+}
